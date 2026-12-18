@@ -167,7 +167,7 @@ export class ABSmartlyService implements OnDestroy {
     this.context.unit(type, uid);
   }
 
-  getUnit(type: string): string | number {
+  getUnit(type: string): string | number | undefined {
     return this.context.getUnit(type);
   }
 

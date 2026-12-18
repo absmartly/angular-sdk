@@ -57,6 +57,39 @@ describe("ABSmartlyService with a real injected SDK context", () => {
     expect(fresh._eventLogger).toBe(eventLogger);
   });
 
+  it("returns the set unit and undefined for an unset unit type from getUnit", () => {
+    const sdk = new absmartly.SDK({
+      endpoint: "http://localhost",
+      apiKey: "key",
+      environment: "test",
+      application: "app",
+      publisher: { publish: jest.fn().mockResolvedValue(undefined) },
+    } as any);
+    const injected = sdk.createContextWith(
+      { units: { session_id: "a" } },
+      { experiments: [] },
+    );
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: ABSMARTLY_CONFIG,
+          useValue: {
+            endpoint: "x",
+            apiKey: "x",
+            environment: "x",
+            application: "x",
+            units: {},
+          },
+        },
+        { provide: ABSMARTLY_CONTEXT, useValue: injected },
+        ABSmartlyService,
+      ],
+    });
+    const svc = TestBed.inject(ABSmartlyService);
+    expect(svc.getUnit("session_id")).toBe("a");
+    expect(svc.getUnit("user_id")).toBeUndefined();
+  });
+
   it("does not finalize an injected context when the injector is destroyed", () => {
     const sdk = new absmartly.SDK({
       endpoint: "http://localhost",

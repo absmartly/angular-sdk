@@ -202,6 +202,13 @@ describe("ABSmartlyService", () => {
       expect(result).toBe("user-123");
     });
 
+    it("should return undefined from getUnit() for a unit type that is not set", () => {
+      mockCtx.getUnit.mockReturnValueOnce(undefined);
+      const result: string | number | undefined =
+        service.getUnit("unknown_type");
+      expect(result).toBeUndefined();
+    });
+
     it("should delegate publish() to context", async () => {
       await service.publish();
       expect(mockCtx.publish).toHaveBeenCalled();
