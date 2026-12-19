@@ -27,6 +27,7 @@
     "build": "tsc -p tsconfig.lib.json && node -e \"require('fs').writeFileSync('lib/esm/package.json', '{\\\"type\\\":\\\"module\\\"}')\"",
     "prepack": "npm run build",
     "test": "jest --coverage",
+    "typecheck": "tsc -p tsconfig.spec.json --noEmit",
     "format": "prettier --write .",
     "check-format": "prettier --check ."
   },
