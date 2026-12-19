@@ -43,12 +43,14 @@ describe("ci.yml", () => {
   it("installs the latest javascript-sdk only in its lane, without touching the lockfile", () => {
     const latest = step("Install latest @absmartly/javascript-sdk");
     expect(latest.if).toBe("matrix.javascript-sdk == 'latest'");
-    expect(latest.run).toContain(
+    expect(latest.run?.trim().split("\n")).toEqual([
       "npm install --no-save --ignore-scripts @absmartly/javascript-sdk@latest",
-    );
-    expect(latest.run).toContain(
       "git diff --exit-code package.json package-lock.json",
-    );
+      'expected="$(npm view @absmartly/javascript-sdk@latest version)"',
+      `installed="$(node -p "require('@absmartly/javascript-sdk/package.json').version")"`,
+      'echo "latest: $expected, installed: $installed"',
+      'test "$installed" = "$expected"',
+    ]);
     expect(stepIndex("Install latest @absmartly/javascript-sdk")).toBe(
       stepIndex("Install dependencies") + 1,
     );
