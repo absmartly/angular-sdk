@@ -204,9 +204,9 @@ describe("ABSmartlyService", () => {
 
     it("should return undefined from getUnit() for a unit type that is not set", () => {
       mockCtx.getUnit.mockReturnValueOnce(undefined);
-      const result: string | number | undefined =
-        service.getUnit("unknown_type");
-      expect(result).toBeUndefined();
+      // @ts-expect-error getUnit() may return undefined
+      const narrow: string | number = service.getUnit("unknown_type");
+      expect(narrow).toBeUndefined();
     });
 
     it("should delegate publish() to context", async () => {

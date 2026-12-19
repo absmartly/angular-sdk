@@ -66,7 +66,7 @@ describe("ABSmartlyService with a real injected SDK context", () => {
       publisher: { publish: jest.fn().mockResolvedValue(undefined) },
     } as any);
     const injected = sdk.createContextWith(
-      { units: { session_id: "a" } },
+      { units: { session_id: "a", numeric_id: 0 } },
       { experiments: [] },
     );
     TestBed.configureTestingModule({
@@ -87,6 +87,7 @@ describe("ABSmartlyService with a real injected SDK context", () => {
     });
     const svc = TestBed.inject(ABSmartlyService);
     expect(svc.getUnit("session_id")).toBe("a");
+    expect(svc.getUnit("numeric_id")).toBe(0);
     expect(svc.getUnit("user_id")).toBeUndefined();
   });
 
