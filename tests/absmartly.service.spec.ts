@@ -202,6 +202,26 @@ describe("ABSmartlyService", () => {
       expect(result).toBe("user-123");
     });
 
+    it("should return undefined from getUnit() for a unit type that is not set", () => {
+      mockCtx.getUnit.mockReturnValueOnce(undefined);
+      const wide: string | number | undefined = service.getUnit("unknown_type");
+      // @ts-expect-error getUnit() may return undefined
+      const narrow: string | number = wide;
+      expect(narrow).toBeUndefined();
+    });
+
+    it("should type getUnit() as exactly string | number | undefined", () => {
+      type Equals<A, B> =
+        (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2
+          ? true
+          : false;
+      const exact: Equals<
+        ReturnType<ABSmartlyService["getUnit"]>,
+        string | number | undefined
+      > = true;
+      expect(exact).toBe(true);
+    });
+
     it("should delegate publish() to context", async () => {
       await service.publish();
       expect(mockCtx.publish).toHaveBeenCalled();
