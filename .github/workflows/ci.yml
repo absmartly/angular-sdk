@@ -34,9 +34,9 @@ jobs:
       - name: Install latest @absmartly/javascript-sdk
         if: matrix.javascript-sdk == 'latest'
         run: |
-          npm install --no-save --ignore-scripts @absmartly/javascript-sdk@latest
-          git diff --exit-code package.json package-lock.json
           expected="$(npm view @absmartly/javascript-sdk@latest version)"
+          npm install --no-save --ignore-scripts "@absmartly/javascript-sdk@$expected"
+          git diff --exit-code package.json package-lock.json
           installed="$(node -p "require('@absmartly/javascript-sdk/package.json').version")"
           echo "latest: $expected, installed: $installed"
           test "$installed" = "$expected"
