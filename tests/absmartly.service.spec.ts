@@ -204,8 +204,9 @@ describe("ABSmartlyService", () => {
 
     it("should return undefined from getUnit() for a unit type that is not set", () => {
       mockCtx.getUnit.mockReturnValueOnce(undefined);
+      const wide: string | number | undefined = service.getUnit("unknown_type");
       // @ts-expect-error getUnit() may return undefined
-      const narrow: string | number = service.getUnit("unknown_type");
+      const narrow: string | number = wide;
       expect(narrow).toBeUndefined();
     });
 
